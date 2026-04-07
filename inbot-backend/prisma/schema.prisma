@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  fullName  String?  @map("full_name")
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  accessTokens AccessToken[]
+  contacts     Contact[]
+
+  @@map("users")
+}
+
+model AccessToken {
+  id          Int       @id @default(autoincrement())
+  tokenableId Int       @map("tokenable_id")
+  hash        String
+  abilities   String    @default("*")
+  name        String?
+  type        String
+  expiresAt   DateTime? @map("expires_at")
+  lastUsedAt  DateTime? @map("last_used_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [tokenableId], references: [id], onDelete: Cascade)
+
+  @@map("auth_access_tokens")
+}
+
+model Contact {
+  id           Int       @id @default(autoincrement())
+  userId       Int       @map("user_id")
+  name         String
+  email        String
+  cpf          String?
+  phone        String
+  cep          String
+  street       String
+  number       String
+  complement   String?
+  neighborhood String
+  city         String
+  state        String
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, cpf])
+  @@map("contacts")
+}
+
+model RateLimit {
+  key    String  @id
+  points Int
+  expire BigInt?
+
+  @@map("rate_limits")
+}

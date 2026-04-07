@@ -1,0 +1,41 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: 1.5rem 1.25rem 2rem;
+}
+
+.app-footer {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  color: #71717a;
+  background: #e4e4e7;
+}
+
+.page {
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.page-narrow {
+  max-width: 22rem;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.page-lead {
+  color: #52525b;
+  margin-bottom: 1rem;
+}
+
+.page-loading {
+  color: #52525b;
+}
